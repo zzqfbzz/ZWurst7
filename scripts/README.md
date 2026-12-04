@@ -1,9 +1,9 @@
-# What these scripts do
+# 这些脚本的作用
 
 ## `premerge.cmd`
 
-To download a pull request and try it out locally before merging.
+用于在合并前下载一个 Pull Request 并在本地试用。
 
 ## `update_version_constants.py`
 
-Used by the `auto_snapshot_update.yml` workflow to update various version constants.
+由 `auto_snapshot_update.yml` 工作流调用，用于更新各种版本常量。

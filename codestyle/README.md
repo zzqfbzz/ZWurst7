@@ -1,68 +1,68 @@
-# How to use these files
+# 如何使用这些文件
 
-## In Eclipse
+## 在 Eclipse 中
 
-Right-click on the project and select `Properties` > `Java Code Style`.
+右键点击项目，选择 `Properties` > `Java Code Style`。
 
-Under `Clean Up`:
-1. Enable project specific settings
-2. Import the `cleanup.xml` file
-3. Select the `Wurst-Imperium` profile
-4. Click `Apply`
+在 `Clean Up` 下：
+1. 启用项目特定设置
+2. 导入 `cleanup.xml` 文件
+3. 选择 `Wurst-Imperium` 配置
+4. 点击 `Apply`
 
-![screenshot of Eclipse Clean Up settings](https://img.wimods.net/github.com/Wurst-Imperium/Wurst7/codestyle?to=https://i.imgur.com/mHKDHvV.png)
+![Eclipse Clean Up 设置截图](https://img.wimods.net/github.com/Wurst-Imperium/Wurst7/codestyle?to=https://i.imgur.com/mHKDHvV.png)
 
-Under `Code Templates`:
-1. Enable project specific settings
-2. Import the `templates.xml` file
-3. Click `Apply`
+在 `Code Templates` 下：
+1. 启用项目特定设置
+2. 导入 `templates.xml` 文件
+3. 点击 `Apply`
 
-![screenshot of Eclipse Code Templates settings](https://i.imgur.com/C2ciKnM.png)
+![Eclipse Code Templates 设置截图](https://i.imgur.com/C2ciKnM.png)
 
-Under `Formatter`:
-1. Enable project specific settings
-2. Import the `formatter.xml` file
-3. Select the `Wurst-Imperium` profile
-4. Click `Apply`
+在 `Formatter` 下：
+1. 启用项目特定设置
+2. 导入 `formatter.xml` 文件
+3. 选择 `Wurst-Imperium` 配置
+4. 点击 `Apply`
 
-![screenshot of Eclipse Formatter settings](https://i.imgur.com/cj57gh9.png)
+![Eclipse Formatter 设置截图](https://i.imgur.com/cj57gh9.png)
 
-## In VSCode
+## 在 VSCode 中
 
-In the VSCode settings, set `java.format.settings.url` to:
+在 VSCode 设置中，将 `java.format.settings.url` 设为：
 
 ```
 https://raw.githubusercontent.com/Wurst-Imperium/Wurst7/master/codestyle/formatter.xml
 ```
 
-and set `java.format.settings.profile` to:
+并将 `java.format.settings.profile` 设为：
 
 ```
 Wurst-Imperium
 ```
 
-![screenshot of VSCode java.format settings](https://i.imgur.com/9W1s5Gj.png)
+![VSCode java.format 设置截图](https://i.imgur.com/9W1s5Gj.png)
 
-## Through Gradle
+## 通过 Gradle
 
-To check if your code is formatted correctly, run:
+要检查代码格式是否正确，请运行：
 
 ```pwsh
 ./gradlew check
 ```
 
-It will say `BUILD SUCCESSFUL` if your code is formatted correctly or `BUILD FAILED` if it's not.
+如果代码格式正确，会显示 `BUILD SUCCESSFUL`；否则会显示 `BUILD FAILED`。
 
-To format your code, run:
+要格式化代码，请运行：
 
 ```pwsh
 ./gradlew spotlessApply
 ```
 
-If you want to both check the code style and run the automated tests, run:
+如果你想同时检查代码风格并运行自动化测试，请运行：
 
 ```pwsh
 ./gradlew check runEndToEndTest --warning-mode fail
 ```
 
-This will take about a minute to run.
+这大约需要运行一分钟。
