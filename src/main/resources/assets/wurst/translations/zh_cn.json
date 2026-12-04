@@ -68,7 +68,6 @@
   "description.wurst.hack.autosign": "瞬间在每个告示牌上写下你想要的文字。激活此功能后，你只需要正常在第一个告示牌上输入文字，接下来所有的告示牌上的文字都将与第一个相同。",
   "description.wurst.hack.autosoup": "当你生命值低下的时候自动喝汤。\n\n§l注意：§r 这个功能是无视“饥饿值”设定的，因为在特定服务器的小游戏内（如 Hypixel），喝汤是直接补充生命，而不是回复饥饿值。如果你正在玩的服务器没有这个功能，请使用 AutoEat 功能而不是这个。",
   "description.wurst.hack.autosprint": "使你自动疾跑。",
-  "description.wurst.hack.autosteal": "自动盗窃你所打开的箱子以及潜影盒内的所有物品。",
   "description.wurst.hack.autoswim": "在水中自动切换泳姿状态。",
   "description.wurst.hack.autoswitch": "持续切换手持的物品。\n\n§l进阶提示：§r 倘若你的快捷栏有不同颜色的羊毛或不同颜色的混凝土，这个功能与 BuildRandom 同时使用会出现意想不到的效果。",
   "description.wurst.hack.autosword": "击杀实体的时候，自动使用快捷栏中最好的武器。\n提示：在使用 Killaura 时候，最好开启此功能。",
