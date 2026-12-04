@@ -46,7 +46,6 @@
     "autorespawn.DeathScreenMixin",
     "autosign.AbstractSignEditScreenMixin",
     "autosprint.LocalPlayerMixin",
-    "autosteal.AbstractContainerScreenMixin",
     "barrieresp.ClientLevelMixin",
     "cameradistance.CameraMixin",
     "cameranoclip.CameraMixin",
