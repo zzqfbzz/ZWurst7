@@ -1,38 +1,25 @@
 name: Java CI with Gradle
 
 on:
-  push:
-    branches-ignore:
-    - "dependabot/**"
-    tags-ignore:
-    - "**"
-    paths:
-    - "**.java"
-    - "**.json"
-    - "**.yml"
-    - "gradle**"
-    - "*.gradle"
-    - "*.accesswidener"
-  pull_request:
-    paths:
-    - "**.java"
-    - "**.json"
-    - "**.yml"
-    - "gradle**"
-    - "*.gradle"
-    - "*.accesswidener"
   workflow_dispatch:
     inputs:
-      distinct_id:
+      version:
+        description: "Release version (e.g. v1.0.0)"
+        required: true
+        type: string
+      prerelease:
+        description: "Publish as pre-release"
         required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-
-    - name: Echo distinct ID ${{ inputs.distinct_id }}
-      run: echo ${{ inputs.distinct_id }}
 
     - name: Checkout repository
       uses: actions/checkout@v7
@@ -82,24 +69,24 @@ jobs:
         vt_api_key: ${{ env.VIRUSTOTAL_API_KEY }}
         files: |
           ./build/libs/*.jar
-      # An error in this step means that the upload failed, not that a false
-      # positive was detected.
       continue-on-error: true
 
     - name: Add VirusTotal links to build summary
       if: ${{ steps.virustotal.outputs.analysis }}
+      env:
+        VT_ANALYSIS: ${{ steps.virustotal.outputs.analysis }}
       run: |
-        echo "<details open>" >> $GITHUB_STEP_SUMMARY
-        echo "<summary>🛡️ VirusTotal Scans</summary>" >> $GITHUB_STEP_SUMMARY
-        echo "" >> $GITHUB_STEP_SUMMARY
-        IFS=',' read -ra ANALYSIS <<< "${{ steps.virustotal.outputs.analysis }}"
+        echo "<details open>" >> "$GITHUB_STEP_SUMMARY"
+        echo "<summary>🛡️ VirusTotal Scans</summary>" >> "$GITHUB_STEP_SUMMARY"
+        echo "" >> "$GITHUB_STEP_SUMMARY"
+        IFS=',' read -ra ANALYSIS <<< "$VT_ANALYSIS"
         for i in "${ANALYSIS[@]}"; do
           filepath=${i%%=*}
           url=${i#*=}
           filename=$(basename "$filepath")
-          echo "- [$filename]($url)" >> $GITHUB_STEP_SUMMARY
+          echo "- [$filename]($url)" >> "$GITHUB_STEP_SUMMARY"
         done
-        echo "</details>" >> $GITHUB_STEP_SUMMARY
+        echo "</details>" >> "$GITHUB_STEP_SUMMARY"
 
     - name: Install Mesa Vulkan drivers
       run: sudo apt-get install -y mesa-vulkan-drivers
@@ -138,14 +125,81 @@ jobs:
         name: crash-reports
         path: build/run/*/crash-reports
 
-    - name: Process [release] marker
-      if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[release]') && !contains(github.ref_name, '/') && github.ref_name != 'master' }}
-      env:
-        GH_TOKEN: ${{ secrets.WIMODS_NET_PUBLISH_TOKEN }}
+    - name: Prepare release files
       run: |
-        mc_version=$(grep '^minecraft_version=' gradle.properties | cut -d'=' -f2 | tr -d ' \r')
-        gh workflow run publish_snapshot_ports.yml \
-          --repo Wurst-Imperium/wimods.net \
-          --ref master \
-          -f mc_version="$mc_version" \
-          -f mods="wurst"
+        mkdir -p release
+
+        find build/libs -maxdepth 1 -type f \
+          -name '*.jar' \
+          ! -name '*-sources.jar' \
+          ! -name '*-dev.jar' \
+          ! -name '*-javadoc.jar' \
+          -exec cp {} release/ \;
+
+        cd release
+
+        if ! compgen -G "*.jar" > /dev/null; then
+          echo "No release JAR files found"
+          exit 1
+        fi
+
+        sha256sum *.jar > SHA256SUMS.txt
+
+    - name: Upload release artifacts
+      uses: actions/upload-artifact@v7
+      with:
+        name: Wurst-Release
+        path: release/
+        if-no-files-found: error
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
+    steps:
+
+    - name: Download release artifacts
+      uses: actions/download-artifact@v7
+      with:
+        name: Wurst-Release
+        path: release
+
+    - name: Verify SHA256
+      working-directory: release
+      run: sha256sum -c SHA256SUMS.txt
+
+    - name: Publish Release
+      env:
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        GH_REPO: ${{ github.repository }}
+        VERSION: ${{ inputs.version }}
+        PRERELEASE: ${{ inputs.prerelease }}
+      run: |
+        git check-ref-format "refs/tags/$VERSION"
+
+        if gh release view "$VERSION" >/dev/null 2>&1; then
+          echo "Release $VERSION already exists"
+          exit 1
+        fi
+
+        if gh api "repos/$GH_REPO/git/ref/tags/$VERSION" >/dev/null 2>&1; then
+          echo "Tag $VERSION already exists"
+          exit 1
+        fi
+
+        args=()
+
+        if [ "$PRERELEASE" = "true" ]; then
+          args+=(--prerelease)
+        fi
+
+        gh release create "$VERSION" \
+          release/*.jar \
+          release/SHA256SUMS.txt \
+          --target "${{ github.sha }}" \
+          --title "Wurst Custom $VERSION" \
+          --generate-notes \
+          "${args[@]}"
