@@ -14,7 +14,6 @@ public enum Category
 	COMBAT("Combat"),
 	RENDER("Render"),
 	CHAT("Chat"),
-	FUN("Fun"),
 	ITEMS("Items"),
 	OTHER("Other");
 	
