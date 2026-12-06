@@ -255,7 +255,6 @@
   "description.wurst.hack.safewalk": "防止你从方块边缘摔落。",
   "description.wurst.hack.scaffoldwalk": "自动在你的脚下搭方块。",
   "description.wurst.hack.search": "帮助你找到所需要的方块并以彩虹色的方式高亮。",
-  "description.wurst.hack.skinderp": "随机切换你的皮肤。",
   "description.wurst.hack.sneak": "让你自动保持潜行行走。",
   "description.wurst.hack.snowshoe": "允许你在细雪上行走。",
   "description.wurst.hack.speedhack": "允许你以大约 2.5x 或更快的速度疾跑和跳跃。\n\n§6§l警告：§r只在反作弊版本低于 3.13.2 的服务器有效，如果你不知道服务器反作弊是哪个版本。\n输入 §l/ncp version§r 来查看反作弊版本。",
