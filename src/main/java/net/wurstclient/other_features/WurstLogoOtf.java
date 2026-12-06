@@ -20,10 +20,8 @@ import net.wurstclient.settings.EnumSetting;
 @DontBlock
 public final class WurstLogoOtf extends OtherFeature
 {
-	private final ColorSetting bgColor = new ColorSetting("Background",
-		"Background color.\n"
-			+ "Only visible when \u00a76RainbowUI\u00a7r is disabled.",
-		Color.WHITE);
+	private final ColorSetting bgColor =
+		new ColorSetting("Background", "Background color.", Color.WHITE);
 	
 	private final ColorSetting txtColor =
 		new ColorSetting("Text", "Text color.", Color.BLACK);

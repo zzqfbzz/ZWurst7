@@ -13,7 +13,6 @@ import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import net.wurstclient.WurstClient;
 import net.wurstclient.other_features.WurstLogoOtf;
-import net.wurstclient.util.RenderUtils;
 
 public final class WurstLogo
 {
@@ -31,11 +30,7 @@ public final class WurstLogo
 		Font tr = WurstClient.MC.font;
 		
 		// background
-		int bgColor;
-		if(WURST.getHax().rainbowUiHack.isEnabled())
-			bgColor = RenderUtils.toIntColor(WURST.getGui().getAcColor(), 0.5F);
-		else
-			bgColor = otf.getBackgroundColor();
+		int bgColor = otf.getBackgroundColor();
 		extractor.fill(0, 6, tr.width(version) + 76, 17, bgColor);
 		
 		extractor.guiRenderState.up();

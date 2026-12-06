@@ -36,10 +36,8 @@ public final class HackListOtf extends OtherFeature
 			+ "\nChange this to \u00a7lRight\u00a7r when using TabGUI.",
 		Position.values(), Position.LEFT);
 	
-	private final ColorSetting color = new ColorSetting("Color",
-		"Color of the HackList text.\n"
-			+ "Only visible when \u00a76RainbowUI\u00a7r is disabled.",
-		Color.WHITE);
+	private final ColorSetting color =
+		new ColorSetting("Color", "Color of the HackList text.", Color.WHITE);
 	
 	private final EnumSetting<SortBy> sortBy = new EnumSetting<>("Sort by",
 		"Determines how the HackList entries are sorted.\n"

@@ -627,10 +627,7 @@ public final class ClickGui
 		maxHeight = clickGui.getMaxHeight();
 		maxSettingsHeight = clickGui.getMaxSettingsHeight();
 		
-		if(WurstClient.INSTANCE.getHax().rainbowUiHack.isEnabled())
-			acColor = RenderUtils.getRainbowColor();
-		else
-			acColor = clickGui.getAccentColor();
+		acColor = clickGui.getAccentColor();
 	}
 	
 	private void renderWindow(GuiGraphicsExtractor extractor, Window window,
