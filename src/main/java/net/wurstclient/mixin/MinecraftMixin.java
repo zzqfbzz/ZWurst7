@@ -179,9 +179,6 @@ public abstract class MinecraftMixin
 	private void onGetProfileKeyPairManager(
 		CallbackInfoReturnable<ProfileKeyPairManager> cir)
 	{
-		if(WurstClient.INSTANCE.getOtfs().noChatReportsOtf.isActive())
-			cir.setReturnValue(ProfileKeyPairManager.EMPTY_KEY_MANAGER);
-		
 		if(wurstProfileKeys == null)
 			return;
 		

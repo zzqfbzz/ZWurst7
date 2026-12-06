@@ -1,7 +1,4 @@
 {
-  "button.wurst.nochatreports.disable_signatures": "禁用签名",
-  "button.wurst.nochatreports.re-enable_signatures": "重新启用签名",
-  "button.wurst.nochatreports.signatures_status": "签名: ",
   "description.wurst.hack.aimassist": "帮助你瞄准附近的实体。",
   "description.wurst.setting.aimassist.fov": "视野范围 - 指实体距离准星多远时会被忽略。\n360° = 瞄准你周围的所有实体。",
   "description.wurst.setting.aimassist.check_line_of_sight": "不会瞄准位于方块后方的实体。",
@@ -268,8 +265,6 @@
   "description.wurst.hack.tunneller": "自动挖一个隧道。\n\n§c§l警告：§r 尽管这个 AI 会自动避开岩浆和其他危险，但无法确保你不会死亡，除非你不介意一定概率失去你的全部物品。",
   "description.wurst.hack.veinminer": "自动为你挖掘矿脉。",
   "description.wurst.hack.x-ray": "透视矿物所在位置（请自行确保服务器内无假矿插件）。",
-  "description.wurst.other_feature.nochatreports": "禁用自 1.19 以来附加到你的聊天消息的加密签名。\n\n§c§l警告：§c如果你发送聊天消息并附加签名, §c你的 Minecraft 帐号将可以被举报，从而被禁止访问多人游戏!§r\n\n即使你在聊天中说的话并无恶意，你的消息也可能被批量举报从而导致你的账户被封禁。\n\n如果你必须重新启用聊天签名才能加入服务器，请考虑不在此服务器发言。或者使用你不介意被封禁的小号进行游戏。",
-  "description.wurst.nochatreports.message_is_reportable": "此消息附加了有效的签名，因此容易受到批量举报的威胁。",
   "description.wurst.other_feature.wurstoptions": "Wurst 的主设置菜单。\n\n如果你曾因删除按键绑定而无法打开 GUI，可以来这里恢复它们。",
   "description.wurst.setting.wurstoptions.location": "在何处显示“Wurst Options”按钮。",
   "description.wurst.setting.generic.attack_speed": "以每秒点击次数计算的攻击速度。\n0 = 根据你的攻击冷却时间动态调整攻击速度。",
@@ -338,17 +333,11 @@
   "gui.wurst.autofarm.all_plant_types": "所有植物种类",
   "gui.wurst.autofarm.harvest": "收获",
   "gui.wurst.autofarm.replant": "重新种植",
-  "gui.wurst.nochatreports.unsafe_server.title": "§4§l警告:§r 不安全的服务器",
-  "gui.wurst.nochatreports.unsafe_server.message": "此服务器需要启用聊天签名，这会使你的帐户面临被举报的风险。\n\n如果你必须重新启用聊天签名才能加入服务器，请考虑不在此服务器发言。或者使用你不介意被封禁的小号进行游戏。\n\n如果这是你的服务器，你可以通过在 server.properties 中将“enforce-secure-profile”设置为 false 来解决此问题。在典型的 Mojang 方法中，这种设置与听起来相反。",
-  "gui.wurst.nochatreports.ncr_mod_server.title": "“No Chat Reports”服务器",
-  "gui.wurst.nochatreports.ncr_mod_server.message": "此服务器使用“No Chat Reports”模组。\n\n如果你屏蔽了聊天签名并禁用了 VanillaSpoof，你可以加入此服务器。",
   "gui.wurst.generic.allcaps_blocked": "黑名单",
   "gui.wurst.generic.allcaps_allowed": "已允许",
   "gui.wurst.generic.ctrl_left_click_for_precise_input": "§e[ctrl]§r+§e[左键单击]§r 进行精确输入",
   "gui.wurst.generic.left_click_to_edit": "§e[左键单击]§r 进行编辑",
   "gui.wurst.generic.right_click_to_reset": "§e[右键单击]§r 进行重置",
   "gui.wurst.generic.unknown_block": "§o未知方块§r",
-  "key.wurst.zoom": "缩放",
-  "toast.wurst.nochatreports.unsafe_server.title": "聊天消息可以被举报",
-  "toast.wurst.nochatreports.unsafe_server.message": "在这个服务器上发送的消息可能会被举报给老大哥 Mojang，你的帐户可能会因此被禁止使用多人模式"
+  "key.wurst.zoom": "缩放"
 }

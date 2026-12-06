@@ -24,8 +24,6 @@ import net.minecraft.network.DisconnectionDetails;
 import net.minecraft.network.chat.Component;
 import net.wurstclient.WurstClient;
 import net.wurstclient.hacks.AutoReconnectHack;
-import net.wurstclient.nochatreports.ForcedChatReportsScreen;
-import net.wurstclient.nochatreports.NcrModRequiredScreen;
 import net.wurstclient.util.LastServerRememberer;
 
 @Mixin(DisconnectedScreen.class)
@@ -57,18 +55,6 @@ public class DisconnectedScreenMixin extends Screen
 		
 		Component reason = details.reason();
 		System.out.println("Disconnected: " + reason);
-		
-		if(ForcedChatReportsScreen.isCausedByNoChatReports(reason))
-		{
-			minecraft.gui.setScreen(new ForcedChatReportsScreen(parent));
-			return;
-		}
-		
-		if(NcrModRequiredScreen.isCausedByLackOfNCR(reason))
-		{
-			minecraft.gui.setScreen(new NcrModRequiredScreen(parent));
-			return;
-		}
 		
 		addReconnectButtons();
 	}
