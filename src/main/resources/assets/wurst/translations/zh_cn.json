@@ -168,7 +168,6 @@
   "description.wurst.hack.fullbright": "可以在黑暗中看的一清二楚。",
   "description.wurst.hack.glide": "使你缓慢掉落。\n\n§c§l警告：§r 如果你不使用 NoFall，依然会受到摔落伤害。",
   "description.wurst.hack.handnoclip": "允许你能透过墙壁触碰到特殊的方块。",
-  "description.wurst.hack.headroll": "让你不断点头。\n仅限其他玩家可视。",
   "description.wurst.hack.healthtags": "在玩家名字旁边显示血量。",
   "description.wurst.hack.highjump": "使你跳的更高。\n\n§c§l警告：§r 如果你不使用 NoFall，依然会受到摔落伤害。",
   "description.wurst.hack.infinichat": "移除聊天栏的 256 字符限制。\n一般用于编辑 NBT 的指令。\n\n§6§l注意：§r不推荐用于和别人聊天。大多数服务器一般超过 256 字符就会无法显示后面的内容。",

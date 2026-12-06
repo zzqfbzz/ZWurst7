@@ -23,9 +23,6 @@ public final class TiredHack extends Hack implements UpdateListener
 	@Override
 	protected void onEnable()
 	{
-		// disable incompatible derps
-		WURST.getHax().headRollHack.setEnabled(false);
-		
 		EVENTS.add(UpdateListener.class, this);
 	}
 	
