@@ -59,7 +59,6 @@
   "description.wurst.hack.autobuild": "Builds things automatically.\nPlace a single block to start building.",
   "description.wurst.setting.autobuild.face_target": "How AutoBuild should face the blocks it's placing.",
   "description.wurst.setting.autobuild.interact_swing": "How AutoBuild should swing your hand when placing blocks.",
-  "description.wurst.hack.autocomplete": "Auto-completes your chat messages using large language models. Requires an OpenAI account with API access or any other language model API that is OpenAI-compatible.",
   "description.wurst.hack.autodrop": "Automatically drops unwanted items.",
   "description.wurst.hack.autoeat": "Automatically eats food when necessary.",
   "description.wurst.setting.autoeat.target_hunger": "Tries to keep the hunger bar at or above this level, but only if it doesn't waste any hunger points.",

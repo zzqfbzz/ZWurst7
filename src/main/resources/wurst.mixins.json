@@ -42,7 +42,6 @@
     "antiknockback.EntityMixin",
     "antiwaterpush.EntityMixin",
     "antiwobble.GameRendererMixin",
-    "autocomplete.CommandSuggestionsMixin",
     "autorespawn.DeathScreenMixin",
     "autosign.AbstractSignEditScreenMixin",
     "autosprint.LocalPlayerMixin",
