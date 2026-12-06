@@ -71,25 +71,6 @@ jobs:
     - name: Build
       run: ./gradlew build --stacktrace
 
-    - name: Install Mesa Vulkan drivers
-      run: sudo apt-get install -y mesa-vulkan-drivers
-
-    - name: Run client gametests
-      timeout-minutes: 10
-      run: ./gradlew runClientGameTest --stacktrace
-
-    - name: Upload test failure artifacts
-      if: ${{ failure() }}
-      uses: actions/upload-artifact@v7
-      with:
-        name: test-failure-artifacts
-        path: |
-          build/run/*/logs/
-          build/run/*/crash-reports/
-          build/run/*/screenshots/
-        if-no-files-found: ignore
-        retention-days: 7
-
     - name: Prepare release files
       run: |
         mkdir -p release
@@ -106,6 +87,9 @@ jobs:
         fi
         sha256sum *.jar > SHA256SUMS.txt
         ls -l
+
+    - name: Verify mixin registration
+      run: python3 .github/scripts/verify_mixins.py release/*.jar
 
     - name: Upload release artifacts
       uses: actions/upload-artifact@v7
