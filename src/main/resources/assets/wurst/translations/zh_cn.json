@@ -93,7 +93,6 @@
   "description.wurst.hack.chestesp": "以所设定的颜色高亮附近的箱子(包括潜影盒、陷阱箱和末影箱）。",
   "description.wurst.hack.clickaura": "当瞄准的时候。自动攻击你附近有效的实体\n\n§c§l警告：§r 此功能通常来说比 Killaura 更加容易被发现或检测，因此推荐使用 Killaura 或者 TriggerBot 代替。",
   "description.wurst.hack.clickgui": "基于窗口的点击式 GUI（有分类）。",
-  "description.wurst.hack.crashchest": "生成一个箱子，当玩家复制大量的箱子在他们背包里面时容易被封禁。 §c§l警告：§r §c这无法撤销，请小心使用！§r\n\n如果这个箱子被复制出来放在箱子里，无论谁打开箱子都会被踢出服务器（只需放一个）。",
   "description.wurst.hack.creativeflight": "类似创造模式的飞行（即双击空格起飞）。\n\n§c§l警告：§r 如果你不使用 NoFall，依然会受到摔落伤害。",
   "description.wurst.hack.criticals": "使你每次攻击都打出暴击。",
   "description.wurst.hack.crystalaura": "自动放置（可选）并引爆末影水晶来杀死你附近的实体。",
