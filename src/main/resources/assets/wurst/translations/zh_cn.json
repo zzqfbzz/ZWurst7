@@ -172,7 +172,6 @@
   "description.wurst.setting.kaboom.particles": "是否显示爆炸粒子。不影响方块破坏。只有你能看到这些粒子。",
   "description.wurst.hack.killaura": "自动攻击你附近的实体。",
   "description.wurst.hack.killauralegit": "KillauraLegit 更难被反作弊检测。\n在正常的 NoCheat+（NCP）服务器上不需要！",
-  "description.wurst.hack.killpotion": "生成一个能杀死绝大多数生物（包括创造模式的玩家）的药水，但对那些亡灵生物或者已死生物无效。\n\n需要在创造模式下。",
   "description.wurst.hack.liquids": "取消无法把方块直接放置在水中的限制，允许你直接在水方块中放置方块。",
   "description.wurst.hack.macedmg": "使用重锤攻击时增加你的伤害。",
   "description.wurst.hack.mobesp": "高亮附近的生物。",
