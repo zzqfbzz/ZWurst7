@@ -257,7 +257,6 @@
   "description.wurst.setting.treebot.attack_swing": "破坏原木和树叶时，TreeBot 应如何挥动你的手。",
   "description.wurst.hack.triggerbot": "自动攻击准星所指的实体。",
   "description.wurst.setting.triggerbot.attack_swing": "攻击时，TriggerBot 应如何挥动你的手。（若启用了“Simulate mouse click”（模拟鼠标点击），此设置将被忽略。）",
-  "description.wurst.hack.trollpotion": "生成一个恼人的药水效果。\n§o需要创造模式。§r",
   "description.wurst.hack.truesight": "允许你看到隐身的实体。",
   "description.wurst.hack.tunneller": "自动挖一个隧道。\n\n§c§l警告：§r 尽管这个 AI 会自动避开岩浆和其他危险，但无法确保你不会死亡，除非你不介意一定概率失去你的全部物品。",
   "description.wurst.hack.veinminer": "自动为你挖掘矿脉。",

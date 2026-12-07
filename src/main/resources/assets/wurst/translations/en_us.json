@@ -321,7 +321,6 @@
   "description.wurst.setting.treebot.attack_swing": "How TreeBot should swing your hand when breaking logs and leaves.",
   "description.wurst.hack.triggerbot": "Automatically attacks the entity you're looking at.",
   "description.wurst.setting.triggerbot.attack_swing": "How TriggerBot should swing your hand when attacking. (This setting will be ignored if \"Simulate mouse click\" is enabled.)",
-  "description.wurst.hack.trollpotion": "Generates a potion with many annoying effects on it.",
   "description.wurst.hack.truesight": "Allows you to see invisible entities.",
   "description.wurst.hack.tunneller": "Automatically digs a tunnel.\n\n§c§lWARNING:§r Although this bot will try to avoid lava and other dangers, there is no guarantee that it won't die. Only send it out with gear that you don't mind losing.",
   "description.wurst.hack.veinminer": "Automatically mines ore veins for you.",
